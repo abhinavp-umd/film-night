@@ -9,7 +9,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="filmnight.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="swipe.js" defer></script>
@@ -29,11 +32,24 @@
     </nav>
 
     <main>
-      <form class="home-form" onsubmit="swipeSubmit(); return false;">
+      <form
+        class="home-form"
+        onsubmit="
+          swipeSubmit();
+          return false;
+        "
+      >
         <h3>Your room</h3>
         <input type="text" id="memberName" placeholder="Your name" required />
-        <input type="text" id="roomCode" placeholder="Room code (ex: 4821)" required />
-        <button type="button" class="btn" onclick="roomCodeMake()">New code</button>
+        <input
+          type="text"
+          id="roomCode"
+          placeholder="Room code (ex: 4821)"
+          required
+        />
+        <button type="button" class="btn" onclick="roomCodeMake()">
+          New code
+        </button>
 
         <h3>What's the mood?</h3>
         <div class="mood-chips">
@@ -60,28 +76,40 @@
 
         <h3>What do you have?</h3>
         <div class="services">
-          <label><input type="checkbox" name="services" value="8" /> Netflix</label>
-          <label><input type="checkbox" name="services" value="15" /> Hulu</label>
-          <label><input type="checkbox" name="services" value="9" /> Prime Video</label>
-          <label><input type="checkbox" name="services" value="1899" /> Max</label>
-          <label><input type="checkbox" name="services" value="337" /> Disney+</label>
+          <label
+            ><input type="checkbox" name="services" value="8" /> Netflix</label
+          >
+          <label
+            ><input type="checkbox" name="services" value="15" /> Hulu</label
+          >
+          <label
+            ><input type="checkbox" name="services" value="9" /> Prime
+            Video</label
+          >
+          <label
+            ><input type="checkbox" name="services" value="1899" /> Max</label
+          >
+          <label
+            ><input type="checkbox" name="services" value="337" />
+            Disney+</label
+          >
         </div>
 
         <button type="submit" class="btn">Start swiping</button>
       </form>
 
-        <div class="swiper">
+      <div class="swiper">
         <div class="swiper-wrapper" id="movieSlides"></div>
         <div class="swiper-pagination"></div>
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
       </div>
 
-       <div class="vote-buttons">
+      <div class="vote-buttons">
         <button class="btn" onclick="voteSend(false)">Nope</button>
         <button class="btn" onclick="voteSend(true)">Yes</button>
       </div>
-      
+
       <button class="btn" onclick="resultsLoad()">See results</button>
       <h3 id="winner"></h3>
 
