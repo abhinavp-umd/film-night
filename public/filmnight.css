@@ -1,0 +1,138 @@
+/*page*/
+body {
+  font-family: "Bricolage Grotesque", sans-serif;
+  margin: 0;
+  background-color: #f4ecdc;
+  color: #1b1b1b;
+}
+
+main {
+  padding: 30px 40px;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+h3 {
+  margin-top: 24px;
+}
+
+/*header*/
+.site-header {
+  background-color: #e4472f;
+  color: #f4ecdc;
+  padding: 20px 40px;
+  border-bottom: 3px solid #1b1b1b;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ticket-line {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/*nav*/
+nav {
+  background-color: #1b1b1b;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav li a {
+  display: block;
+  padding: 12px 24px;
+  color: #f4ecdc;
+  text-decoration: none;
+}
+
+nav li a:hover {
+  background-color: #2b4bd9;
+}
+
+/*buttons*/
+.btn {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 16px;
+  padding: 10px 20px;
+  margin: 10px 10px 10px 0;
+  background-color: #2b4bd9;
+  color: #f4ecdc;
+  border: 2px solid #1b1b1b;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #e4472f;
+}
+
+/*form*/
+#memberName,
+#roomCode,
+#runtime {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 16px;
+  padding: 8px;
+  margin-right: 10px;
+  border: 2px solid #1b1b1b;
+  border-radius: 6px;
+  background-color: white;
+}
+
+.mood-chips label {
+  margin-right: 16px;
+}
+
+.services label {
+  margin-right: 16px;
+}
+
+/*movie deck*/
+.swiper {
+  width: 320px;
+  margin: 30px 0;
+}
+
+.swiper-slide {
+  background-color: white;
+  border: 2px solid #1b1b1b;
+  border-radius: 6px;
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+.swiper-slide img {
+  width: 100%;
+}
+
+/*results*/
+.chart-box {
+  width: 600px;
+  padding: 20px;
+  margin-bottom: 30px;
+  background-color: white;
+  border: 2px solid #1b1b1b;
+  border-radius: 6px;
+}
+
+/*footer*/
+footer {
+  background-color: #1b1b1b;
+  color: #f4ecdc;
+  text-align: center;
+  padding: 10px;
+}

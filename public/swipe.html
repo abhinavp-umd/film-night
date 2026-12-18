@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="filmnight.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="swipe.js" defer></script>
   </head>
   <body>
@@ -74,6 +75,18 @@
         <div class="swiper-pagination"></div>
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
+      </div>
+
+       <div class="vote-buttons">
+        <button class="btn" onclick="voteSend(false)">Nope</button>
+        <button class="btn" onclick="voteSend(true)">Yes</button>
+      </div>
+      
+      <button class="btn" onclick="resultsLoad()">See results</button>
+      <h3 id="winner"></h3>
+
+      <div class="chart-box">
+        <canvas id="resultsChart"></canvas>
       </div>
     </main>
 
