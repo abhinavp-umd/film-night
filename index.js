@@ -77,6 +77,94 @@ app.post('/customer', async (req, res) => {
   }
 });
 
+app.post('/rooms', async (req, res) => {
+  console.log('Attempting to create or join a Room');
+  console.log(`Request: ${JSON.stringify(req.body)}`);
+
+  const roomCode = String(req.body.roomCode || '').trim();
+  const name = String(req.body.name || '').trim();
+
+  if (!roomCode || !name) {
+    console.log('Room code or name is missing');
+    res.statusCode = 400;
+    res.json({
+      message: 'A room code and your name are required',
+    });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('rooms')
+    .upsert([{ room_code: roomCode, created_by: name }], {
+      onConflict: 'room_code',
+      ignoreDuplicates: true,
+    })
+    .select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to save your room',
+    });
+  } else {
+    console.log(`Saved Data: ${JSON.stringify(data)}`);
+    res.json({ roomCode: roomCode, name: name, created: data.length > 0 });
+  }
+});
+
+app.get('/movies', async (req, res) => {
+  console.log('Attempting to get Movies from TMDB');
+  console.log(`Query: ${JSON.stringify(req.query)}`);
+
+  const genre = String(req.query.genre || '');
+  const runtime = String(req.query.runtime || '');
+  const services = String(req.query.services || '');
+
+  if (!/^[0-9]+$/.test(genre) || !/^[0-9]+$/.test(runtime) || !/^[0-9|]+$/.test(services)) {
+    console.log('Genre, runtime or services are missing or invalid');
+    res.statusCode = 400;
+    res.json({
+      message: 'Please choose a mood, a runtime and at least one streaming service',
+    });
+    return;
+  }
+
+  const url = new URL('https://api.themoviedb.org/3/discover/movie');
+  url.searchParams.set('api_key', process.env.TMDB_API_KEY);
+  url.searchParams.set('with_genres', genre);
+  url.searchParams.set('with_runtime.lte', runtime);
+  url.searchParams.set('with_watch_providers', services);
+  url.searchParams.set('watch_region', 'US');
+  url.searchParams.set('with_watch_monetization_types', 'flatrate');
+  url.searchParams.set('sort_by', 'popularity.desc');
+  url.searchParams.set('include_adult', 'false');
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.log(`TMDB Error: ${JSON.stringify(data)}`);
+      res.statusCode = 502;
+      res.json({
+        message: 'An error occurred when attempting to get movies from TMDB',
+      });
+      return;
+    }
+
+    const movies = data.results.slice(0, 20);
+    console.log(`Received ${movies.length} movies from TMDB`);
+    res.json(movies);
+  } catch (error) {
+    console.log(`Error: ${error.message}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to get movies',
+    });
+  }
+});
+
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
