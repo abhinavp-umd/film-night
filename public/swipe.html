@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Film Night - Swipe</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="filmnight.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="swipe.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="ticket-line">Admit all &nbsp; No. 0001</p>
+      <h1>Film Night</h1>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="swipe.html">Swipe</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <form class="home-form" onsubmit="swipeSubmit(); return false;">
+        <h3>Your room</h3>
+        <input type="text" id="memberName" placeholder="Your name" required />
+        <input type="text" id="roomCode" placeholder="Room code (ex: 4821)" required />
+        <button type="button" class="btn" onclick="roomCodeMake()">New code</button>
+
+        <h3>What's the mood?</h3>
+        <div class="mood-chips">
+          <input type="radio" id="cozy" name="mood" value="35" required />
+          <label for="cozy">cozy</label>
+
+          <input type="radio" id="unhinged" name="mood" value="27" />
+          <label for="unhinged">unhinged</label>
+
+          <input type="radio" id="sadGirl" name="mood" value="18" />
+          <label for="sadGirl">sad girl</label>
+
+          <input type="radio" id="edgeOfSeat" name="mood" value="53" />
+          <label for="edgeOfSeat">edge of seat</label>
+        </div>
+
+        <h3>How much time do you have?</h3>
+        <select id="runtime">
+          <option value="90">1 hr 30 min</option>
+          <option value="120">2 hrs</option>
+          <option value="150">2 hrs 30 min</option>
+          <option value="180">3 hrs</option>
+        </select>
+
+        <h3>What do you have?</h3>
+        <div class="services">
+          <label><input type="checkbox" name="services" value="8" /> Netflix</label>
+          <label><input type="checkbox" name="services" value="15" /> Hulu</label>
+          <label><input type="checkbox" name="services" value="9" /> Prime Video</label>
+          <label><input type="checkbox" name="services" value="1899" /> Max</label>
+          <label><input type="checkbox" name="services" value="337" /> Disney+</label>
+        </div>
+
+        <button type="submit" class="btn">Start swiping</button>
+      </form>
+
+        <div class="swiper">
+        <div class="swiper-wrapper" id="movieSlides"></div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </main>
+
+    <footer>
+      <p>INST 377 Final Project</p>
+    </footer>
+  </body>
+</html>
