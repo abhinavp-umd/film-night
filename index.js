@@ -165,6 +165,80 @@ app.get('/movies', async (req, res) => {
   }
 });
 
+app.post('/vote', async (req, res) => {
+  console.log('Attempting to save a Vote');
+  console.log(`Request: ${JSON.stringify(req.body)}`);
+
+  const roomCode = String(req.body.roomCode || '').trim();
+  const name = String(req.body.name || '').trim();
+  const movieId = Number(req.body.movieId);
+  const movieTitle = String(req.body.movieTitle || '').trim();
+  const vote = String(req.body.vote) === 'true';
+
+  if (!roomCode || !name || !Number.isInteger(movieId)) {
+    console.log('Room code, name or movie id is missing');
+    res.statusCode = 400;
+    res.json({
+      message: 'A vote needs a room code, your name and a movie',
+    });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('votes')
+    .insert([
+      {
+        room_code: roomCode,
+        name: name,
+        movie_id: movieId,
+        movie_title: movieTitle,
+        vote: vote,
+      },
+    ])
+    .select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to save your vote',
+    });
+  } else {
+    console.log(`Saved Data: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+
+app.get('/results', async (req, res) => {
+  console.log('Attempting to get Results');
+
+  const roomCode = String(req.query.room || '').trim();
+
+  if (!roomCode) {
+    res.statusCode = 400;
+    res.json({
+      message: 'A room code is required',
+    });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('votes')
+    .select('name, movie_id, movie_title, vote, created_at')
+    .eq('room_code', roomCode);
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to retrieve the results',
+    });
+  } else {
+    console.log(`Received Data: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
