@@ -15,6 +15,12 @@ Film Night is built for desktop browsers:
  
 It also works on phones, but it was designed and tested mainly on desktop.
 
+
+## Link to Developer Manual
+
+[Developer Manual](#developer-manual)
+
+
 # Developer Manual
 
 This is for developers who are taking over Film Night.
