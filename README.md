@@ -1,5 +1,7 @@
 # Film Night
- 
+
+**Developer?** Skip to the [Developer Manual](#developer-manual).
+
 ## Description
  
 Film Night is a web app that helps a group of friends or roommates pick a movie together. One person makes a room code and shares it with the group. Everyone picks a mood, how much time they have, and which streaming services they have. Film Night uses the TMDB API to show movies that fit, and everyone swipes Yes or Nope on each one. When everyone is done, the results page shows a bar chart of the votes, and the movie with the most Yes votes wins.
@@ -14,11 +16,6 @@ Film Night is built for desktop browsers:
 - Microsoft Edge
  
 It also works on phones, but it was designed and tested mainly on desktop.
-
-
-## Link to Developer Manual
-
-[Developer Manual](#developer-manual)
 
 
 # Developer Manual
